@@ -23,6 +23,18 @@ src/engine.js  (calculs purs)  →  src/compliance.js  (interprétation)
 src/app.js  (rendu DOM + SVG)  ↔  index.html / src/style.css
 ```
 
+## Dossiers
+
+| Dossier | Rôle | Publié | À la clôture |
+|---|---|---|---|
+| `assets/` | Images de l'interface et captures d'écran du README | oui | gardé |
+| `data/` | Données JSON lues par l'application : mesures anonymisées, maintenance fictive | oui | gardé |
+| `docs/` | Architecture technique et analyse de l'algorithme source | oui | gardé |
+| `scripts/` | Extraction Excel → JSON, idempotente et anonymisante | oui, sauf `aliases.local.json` | gardé |
+| `src/` | Code de l'application : calculs, interprétation, rendu, styles | oui | gardé |
+| `tests/` | Tests Node des calculs et de l'interprétation | oui | gardé |
+| `vba/` | Code VBA de l'outil d'origine, confidentiel, consulté en local | non | gardé en local |
+
 ## Séparation des responsabilités
 
 | Module | Rôle | Dépend du DOM ? |
