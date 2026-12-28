@@ -46,7 +46,7 @@ Reproduire ce type de projet : **outil métier pur front (HTML/CSS/JS vanilla), 
 
 ## Phase 3 — Moteur de calcul (logique pure)
 
-**Livrable : `src/engine.js` (ou `compliance.js`) + `test/engine.test.mjs` vert à 100 %.**
+**Livrable : `src/engine.js` (ou `compliance.js`) + `tests/engine.test.mjs` vert à 100 %.**
 
 - Le module ne touche pas au DOM, n'importe aucune lib.
 - Chaque fonction est exportée et testable individuellement (`parseX`, `satisfies`, `score`, `rank`).
@@ -85,8 +85,8 @@ Reproduire ce type de projet : **outil métier pur front (HTML/CSS/JS vanilla), 
 **Livrable : suite de tests verte, bloquante avant tout commit.**
 
 ```
-node test/engine.test.mjs      # identité 100 %
-node test/compliance.test.mjs  # parsing, satisfies, tri, pondération
+node tests/engine.test.mjs      # identité 100 %
+node tests/compliance.test.mjs  # parsing, satisfies, tri, pondération
 ```
 
 - Ajouter un test pour chaque bug trouvé au navigateur (régression).
@@ -134,7 +134,7 @@ node test/compliance.test.mjs  # parsing, satisfies, tri, pondération
 
 ## Checklist finale avant livraison
 
-- [ ] `node test/*.mjs` : 100 % vert
+- [ ] `node tests/*.mjs` : 100 % vert
 - [ ] Test navigateur : golden path + cas vide + cas d'erreur
 - [ ] Aucun fichier sensible dans `git status`
 - [ ] `netlify.toml` présent, déploiement vérifié sur l'URL live

@@ -33,7 +33,7 @@ src/app.js  (rendu DOM + SVG)  ↔  index.html / src/style.css
 | `index.html` / `style.css` | Structure sémantique + design system OKLCH. | — |
 
 Cette séparation rend `engine.js` et `compliance.js` **testables en Node sans
-navigateur** (`test/*.mjs`), et garantit que la logique de calcul ne dépend
+navigateur** (`tests/*.mjs`), et garantit que la logique de calcul ne dépend
 jamais de l'affichage.
 
 ## Choix techniques notables
@@ -69,9 +69,9 @@ purement statistique. C'est un garde-fou d'interprétation, pas une correction d
 
 ## Tests
 
-- `test/engine.test.mjs` (39) : formules, cas limites, invariant d'identité,
+- `tests/engine.test.mjs` (39) : formules, cas limites, invariant d'identité,
   recoupement avec les valeurs réelles d'Excel.
-- `test/compliance.test.mjs` (24) : libellés, verdict, fenêtre de maintenance,
+- `tests/compliance.test.mjs` (27) : libellés, verdict, fenêtre de maintenance,
   note de limites serrées.
 - Vérification navigateur manuelle (Chrome headless + CDP) : responsive, absence
   d'erreurs console, export PDF.

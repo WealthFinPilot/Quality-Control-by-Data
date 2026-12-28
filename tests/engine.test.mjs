@@ -1,4 +1,4 @@
-// Tests du moteur de calcul. Exécuter : node test/engine.test.mjs
+// Tests du moteur de calcul. Exécuter : node tests/engine.test.mjs
 import { readFileSync } from "node:fs";
 import {
   mean,

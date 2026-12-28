@@ -58,7 +58,7 @@ spectrometer-qc-dashboard/
 │   └── maintenance.json    ← événements de maintenance fictifs
 ├── scripts/
 │   └── extract.py          ← extraction Excel → JSON (idempotent)
-├── test/
+├── tests/
 │   ├── engine.test.mjs
 │   └── compliance.test.mjs
 ├── docs/
@@ -255,7 +255,7 @@ data/raw/
 |---|---|---|
 | 0 | Lire ce fichier + analyser VBA + `docs/source-analysis.md` | Oui |
 | 1 | `data/crm_data.json` validé + `data/maintenance.json` généré | Oui |
-| 2 | `node test/engine.test.mjs` : 100 % vert | Oui |
+| 2 | `node tests/engine.test.mjs` : 100 % vert | Oui |
 | 3 | UI fonctionnelle, testée en navigateur | Oui |
 | 4 | Push GitHub + déploiement Netlify vérifié | Oui |
 | 5 | README + CLAUDE.md mis à jour | Oui |
@@ -276,8 +276,8 @@ Ne pas passer au jalon suivant si le jalon courant n'est pas validé.
 
 ## Checklist finale avant livraison
 
-- [ ] `node test/engine.test.mjs` : 100 % vert
-- [ ] `node test/compliance.test.mjs` : 100 % vert
+- [ ] `node tests/engine.test.mjs` : 100 % vert
+- [ ] `node tests/compliance.test.mjs` : 100 % vert
 - [ ] Test navigateur : golden path + cas vide + cas d'erreur + navigation clavier
 - [ ] Aucun fichier sensible dans `git status`
 - [ ] `netlify.toml` présent, URL live vérifiée

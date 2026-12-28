@@ -1,4 +1,4 @@
-// Tests de la logique de conformité. Exécuter : node test/compliance.test.mjs
+// Tests de la logique de conformité. Exécuter : node tests/compliance.test.mjs
 import { readFileSync } from "node:fs";
 import { analyzeStandard, analyzeElement } from "../src/engine.js";
 import {

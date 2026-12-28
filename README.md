@@ -114,8 +114,8 @@ python scripts/extract.py
 ## Tests
  
 ```bash
-node test/engine.test.mjs        # 39/39
-node test/compliance.test.mjs    # 27/27
+node tests/engine.test.mjs        # 39/39
+node tests/compliance.test.mjs    # 27/27
 ```
  
 ---
@@ -127,7 +127,7 @@ node test/compliance.test.mjs    # 27/27
 ├── src/            engine.js · compliance.js · app.js · style.css
 ├── data/           crm_data.json (anonymisé) · maintenance.json (fictif)
 ├── scripts/        extract.py — extraction Excel → JSON, idempotent
-├── test/           engine.test.mjs · compliance.test.mjs
+├── tests/          engine.test.mjs · compliance.test.mjs
 └── docs/           source-analysis.md
 ```
  
