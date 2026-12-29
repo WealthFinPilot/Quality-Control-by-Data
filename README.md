@@ -1,137 +1,84 @@
 # Contrôle de la qualité par la data
 
-![Status](https://img.shields.io/badge/status-in%20active%20use-brightgreen)
-![ISO/IEC 17025](https://img.shields.io/badge/ISO%2FIEC-17025-0A66C2)
+Un tableau de bord qui montre, contrôle après contrôle, si un appareil d'analyse chimique mesure toujours juste.
 
-> **Surveiller, détecter, corriger — maîtriser la dérive d'un équipement d'analyse de précision dans le temps.**
+![Carte de contrôle du carbone : le relevé du 8 février 2023 sort des limites](assets/ScreenShot-Detail-par-element.png)
 
-🔗 **Démo en ligne** : [sebastienoger.ca/projets/quality-control-by-data](https://sebastienoger.ca/projets/quality-control-by-data)
+**[Ouvrir la démo](https://sebastienoger.ca/app/quality-control-by-data/)** · [Page du projet](https://sebastienoger.ca/projets/quality-control-by-data)
 
----
+**40** contrôles datés · **13** éléments chimiques suivis · **6** éléments en anomalie le même jour, le 8 février 2023
 
-## Le contexte réel
- 
-Dans un laboratoire industriel accrédité, un équipement d'analyse chimique peut dériver imperceptiblement — quelques centièmes de pourcent par semaine. À l'œil nu, tout semble normal. Dans les faits, les résultats se dégradent, des écarts s'accumulent, et sans système de détection précoce, le problème n'est visible que lorsqu'il est déjà coûteux.
- 
-Contrôler manuellement 18 éléments chimiques sur plusieurs mois de mesures est un processus long, répétitif et peu fiable — les dérives faibles restent invisibles dans une colonne de chiffres. J'ai développé cet outil pour automatiser ces calculs et rendre les données exploitables visuellement : un écart qui passerait inaperçu dans un tableau devient immédiatement lisible sur une carte de contrôle.
- 
-Cet outil est **toujours en production** dans l'entreprise.
- 
-Ce projet en est la **reproduction web** — construite pour rendre la logique accessible, et pour montrer comment un expert qualité se sert de la data pour rester en contrôle.
- 
----
- 
-## Aperçu
- 
-| Vue d'ensemble | Plan de maintenance |
-|:---:|:---:|
-| <img src="assets/ScreenShot-vue-ensemble.jpeg" width="100%"> | <img src="assets/ScreenShot-Maintenance.png" width="100%"> |
- 
-| Détail par élément | Rapport de contrôle |
-|:---:|:---:|
-| <img src="assets/ScreenShot-Detail-par-element.png" width="100%"> | <img src="assets/ScreenShot-Rapport-de-controle-de-deviation.png" width="100%"> |
+## Le problème
 
----
- 
-## Ce que le système permet de faire
- 
-Un équipement d'analyse est soumis à l'usure, aux variations environnementales, aux interventions de maintenance. La question permanente est : **mesure-t-il encore juste ?**
- 
-Pour y répondre de façon objective et traçable, le système surveille en continu plusieurs dizaines d'éléments chimiques en parallèle à partir de mesures répétées sur des échantillons de composition certifiée. Pour chaque élément, il calcule l'écart entre la valeur mesurée et la valeur de référence, et le situe par rapport à l'historique de l'instrument.
- 
-**Vue d'ensemble** — statut global de l'instrument, tuile par élément chimique, compteurs d'anomalies actives. En un coup d'œil : l'équipement est-il sous contrôle, ou faut-il intervenir ?
- 
-**Détail par élément** — carte de contrôle temporelle complète : évolution des mesures, moyenne historique, limites ±2σ et ±3σ dynamiques, événements de maintenance superposés sur l'axe du temps. Permet de répondre à : cette dérive a-t-elle commencé avant ou après la dernière intervention ?
- 
-**Maintenance** — plan préventif structuré à deux niveaux (routine hebdomadaire, maintenance complète mensuelle) et historique des interventions. Chaque événement est relié aux cartes de contrôle pour rendre la corrélation dérive/entretien visible et documentée.
- 
-**Rapport de contrôle** — vue synthétique exportable pour traçabilité et audit.
- 
-Chaque écran suit le principe **double niveau** : réponse lisible en façade, détail technique accessible d'un clic.
- 
----
- 
-## La méthode de calcul
- 
-L'algorithme a été extrait du VBA d'origine et vérifié sur les données réelles (voir [`docs/source-analysis.md`](docs/source-analysis.md)).
- 
-Pour chaque mesure d'un élément chimique :
- 
-```
-z-score = (valeur mesurée − valeur certifiée) / σ_historique
- 
-Limites dynamiques :
-  À surveiller  →  moyenne ± 2σ
-  Anomalie      →  moyenne ± 3σ
-```
- 
-- `σ_historique` et la moyenne sont **recalculés sur l'historique réel** à chaque nouvelle campagne — pas de valeurs théoriques figées.
-- Statuts : `|z| < 2` conforme · `2 ≤ |z| < 3` à surveiller · `|z| ≥ 3` anomalie.
-- Cas limite : si la variabilité historique est quasi nulle (σ → 0), le z-score devient mathématiquement instable. L'élément est marqué `variance insuffisante` — le système ne produit pas de faux diagnostic.
----
- 
-## Ce que ce projet démontre
- 
-- **Modélisation d'un flux de données métier complexe** : base évènementielle → consolidation par campagne → analyse statistique → tableau de bord décisionnel.
-- **Extraction et transformation de données** depuis un fichier source Excel (`scripts/extract.py`) vers des fichiers JSON structurés et versionnés.
-- **Moteur de calcul pur, testé et découplé du DOM** — chaque fonction est exportée et couverte par des tests unitaires.
-- **Visualisation de données temporelles** en SVG natif, sans librairie externe.
-- **Déploiement d'une application statique** sur Netlify, accessible publiquement.
----
- 
-## Stack technique
- 
-- **HTML / CSS / JavaScript vanilla** — zéro dépendance npm en production.
-- **Graphiques SVG natifs** — aucune librairie de charting.
-- **Python** — extraction et transformation des données source.
-- **Accessibilité WCAG AA** — navigation clavier, onglets ARIA, couleur jamais seule pour un statut, `prefers-reduced-motion`.
-- **Netlify** — déploiement statique, sans backend.
----
- 
-## Lancer en local
- 
-L'application charge les données via `fetch` — un serveur HTTP local est nécessaire.
- 
+Le 8 février 2023, un laboratoire passe un échantillon d'acier dans son spectromètre, l'appareil qui lit la composition d'un métal. La composition de cet échantillon est connue d'avance : il sert à vérifier la machine.
+
+Le carbone sort à 0,18 % au lieu de 0,202 %. Le cuivre sort à 0,24 % au lieu de 0,23 %. Dans une colonne de chiffres, ces écarts passent pour du bruit.
+
+Rapportés à la variation habituelle de chaque élément, ils racontent autre chose. Ce jour-là, six éléments sur treize sont en anomalie : carbone, manganèse, molybdène, cuivre, vanadium et étain. Au contrôle suivant, le 14 février, les six sont revenus à la normale.
+
+Une machine qui se dérègle ne prévient pas. Si personne ne le voit, toutes les analyses faites entre deux contrôles deviennent douteuses.
+
+## La solution
+
+L'application répond à une question : **la machine mesure-t-elle toujours juste ?**
+
+- **Vue d'ensemble** : un verdict, puis une tuile par élément. Un curseur remonte le temps, mois par mois.
+- **Détail par élément** : chaque relevé sur une carte de contrôle, avec ses limites et les interventions de maintenance.
+- **Maintenance** : le plan d'entretien et l'historique des interventions.
+- **Rapport** : une synthèse à imprimer ou à enregistrer en PDF.
+
+![Vue d'ensemble : un verdict, trois compteurs et une tuile par élément](assets/ScreenShot-vue-ensemble.jpeg)
+
+Les quatre écrans sont présentés dans [docs/ecrans.md](docs/ecrans.md).
+
+## Mon rôle
+
+J'ai conçu seul l'outil d'origine, sous Excel et VBA. Il est toujours en production dans l'entreprise.
+
+Pour cette version web, j'ai défini les règles de calcul, les écrans et les contrôles, puis validé les résultats. Claude Code, l'assistant de programmation d'Anthropic, a écrit le code sous ma direction.
+
+## Construction
+
+![Les relevés Excel sont anonymisés en Python, puis calculés et affichés dans le navigateur](assets/schema.svg)
+
+Python prépare les données. JavaScript, sans bibliothèque externe, fait les calculs et dessine les graphiques. Tout se passe dans le navigateur, sans serveur de calcul.
+
+Pour chaque relevé, l'écart à la valeur certifiée est divisé par la variation habituelle de l'élément (son écart-type, σ) :
+
+| Écart à la valeur certifiée | Statut |
+|---|---|
+| moins de 2 σ | Conforme |
+| de 2 à moins de 3 σ | À surveiller |
+| 3 σ et plus | Anomalie |
+
+Les limites tracées sur la carte suivent la moyenne des relevés, à ± 2 σ et ± 3 σ. Si un élément ne varie jamais, l'application affiche « Non évaluable » au lieu d'un faux diagnostic.
+
+Pour aller plus loin : [la méthode de calcul et les variantes écartées](docs/source-analysis.md), [l'architecture](docs/architecture.md).
+
+## Vérification et données
+
+- **Les calculs** passent 66 tests automatiques. Certains comparent les résultats à ceux de l'outil Excel d'origine.
+- **Les mesures** sont anonymisées : les deux échantillons de référence s'appellent `STD-A` (25 contrôles, 13 éléments) et `STD-B` (15 contrôles, 10 éléments). Chaque relevé est la moyenne de trois mesures.
+- **La maintenance est fictive.** Son affichage montre comment rapprocher une dérive d'une intervention ; il ne permet pas de conclure sur la cause d'un écart.
+- **Les classeurs Excel** restent hors du dépôt.
+
+## Limites
+
+- La variation habituelle est calculée sur toute la période, anomalies comprises. Un écart très marqué élargit donc un peu les limites.
+- Certains relevés sont arrondis à deux décimales. Le nickel, certifié à 0,106 %, est lu à 0,11 % presque à chaque fois : il reste « à surveiller » sur les 25 contrôles, alors que les points à 0,11 % restent entre les limites de la carte.
+- Pour les éléments très stables, un écart minime suffit à déclencher une alerte. L'application le signale au-dessus du graphique.
+- La démo en ligne reprend les mêmes mesures et le même moteur de calcul, avec un habillage plus récent et une version anglaise.
+
+## Essayer en local
+
+Il faut Python, et Node.js pour les tests.
+
 ```bash
-python -m http.server 8000
-# Ouvrir http://localhost:8000
+python -m http.server 8000        # puis ouvrir http://localhost:8000
+node tests/engine.test.mjs
+node tests/compliance.test.mjs
 ```
- 
----
- 
-## Données et confidentialité
- 
-Les **identifiants réels** des échantillons de référence sont **anonymisés** (`STD-A`, `STD-B`…). Le **plan de maintenance est un jeu de données fictif** — le fichier source d'entreprise est confidentiel. Les fichiers sources (`.xlsm`) ne sont **jamais** versionnés (voir `.gitignore`).
- 
-Pour régénérer les données depuis les sources (non publiques) :
- 
-```bash
-python scripts/extract.py
-```
- 
----
- 
-## Tests
- 
-```bash
-node tests/engine.test.mjs        # 39/39
-node tests/compliance.test.mjs    # 27/27
-```
- 
----
- 
-## Structure du projet
- 
-```
-├── index.html
-├── src/            engine.js · compliance.js · app.js · style.css
-├── data/           crm_data.json (anonymisé) · maintenance.json (fictif)
-├── scripts/        extract.py — extraction Excel → JSON, idempotent
-├── tests/          engine.test.mjs · compliance.test.mjs
-└── docs/           source-analysis.md
-```
- 
----
- 
-**Auteur** : Sébastien Oger — Quality Manager, laboratoire de tests métallurgiques accrédité.
-Développement autonome · Excel/VBA · Python · JavaScript · Déploiement web.
+
+## Contact
+
+Sébastien Oger · [sebastienoger.ca](https://sebastienoger.ca) · [LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382/)

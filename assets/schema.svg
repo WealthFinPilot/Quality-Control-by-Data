@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" role="img" aria-label="Les classeurs Excel sont anonymisés par un script Python, puis le navigateur calcule les écarts et affiche quatre écrans." font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="230" rx="10" fill="#ffffff"/>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3563a8"/></marker></defs>
+  <g fill="#f3f5f8" stroke="#c9d0da" stroke-width="1.5">
+    <rect x="25" y="55" width="200" height="110" rx="8"/><rect x="275" y="55" width="200" height="110" rx="8"/>
+    <rect x="525" y="55" width="200" height="110" rx="8" fill="#e6eefb" stroke="#3563a8"/><rect x="775" y="55" width="200" height="110" rx="8"/>
+  </g>
+  <g stroke="#3563a8" stroke-width="2.5" marker-end="url(#f)"><path d="M227 110H271"/><path d="M477 110H521"/><path d="M727 110H771"/></g>
+  <g text-anchor="middle" fill="#1b2430" font-size="20" font-weight="600">
+    <text x="125" y="104">Relevés</text><text x="375" y="104">Anonymisation</text><text x="625" y="104">Calcul des écarts</text><text x="875" y="104">Quatre écrans</text>
+  </g>
+  <g text-anchor="middle" fill="#56606e" font-size="17">
+    <text x="125" y="134">Excel</text><text x="375" y="134">Python</text><text x="625" y="134">JavaScript</text><text x="875" y="134">HTML, SVG</text>
+    <text x="125" y="195">hors du dépôt</text><text x="750" y="195">dans le navigateur</text>
+  </g>
+</svg>
