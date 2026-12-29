@@ -2,9 +2,11 @@
 
 Un tableau de bord qui montre, contrôle après contrôle, si un appareil d'analyse chimique mesure toujours juste.
 
+Retrouver le projet sur mon portfolio : **[Quality Control by Data](https://sebastienoger.ca/projets/quality-control-by-data)**
+
 ![Carte de contrôle du carbone : le relevé du 8 février 2023 sort des limites](assets/ScreenShot-Detail-par-element.png)
 
-**[Ouvrir la démo](https://sebastienoger.ca/app/quality-control-by-data/)** · [Page du projet](https://sebastienoger.ca/projets/quality-control-by-data)
+**[Ouvrir la démo](https://sebastienoger.ca/app/quality-control-by-data/)**
 
 **40** contrôles datés · **13** éléments chimiques suivis · **6** éléments en anomalie le même jour, le 8 février 2023
 
@@ -81,4 +83,4 @@ node tests/compliance.test.mjs
 
 ## Contact
 
-Sébastien Oger · [sebastienoger.ca](https://sebastienoger.ca) · [LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382/)
+[Sébastien Oger sur LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382)
